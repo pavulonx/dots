@@ -28,14 +28,13 @@ bindsym $mod+Return exec "$TERMINAL"
 bindsym $mod+Shift+q kill
 
 # start program launcher
-bindsym $mod+d        exec --no-startup-id  rofi -show
-bindsym $mod+Shift+d  exec --no-startup-id  rofi -show combi -drun-show-actions
-bindsym $mod+x        exec --no-startup-id  rofi -show run
+bindsym $mod+d exec --no-startup-id rofi -show
+bindsym $mod+x exec --no-startup-id rofi -show run
 
 # reload/poewer management
 bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec --no-startup-id powermenu
-bindsym $mod+$alt+l exec --no-startup-id lockscreen
+bindsym $mod+$alt+l  exec --no-startup-id lockscreen
 
 # sound
 bindsym $mod+Ctrl+m exec pavucontrol

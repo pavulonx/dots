@@ -109,8 +109,13 @@ vim.keymap.set("n", "<C-Right>", ":vertical resize +4<CR>")
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-local lspconfig = require("lspconfig")
-lspconfig.lua_ls.setup {}
+--local lspconfig = require("lspconfig")
+--lspconfig.lua_ls.setup {}
+
+vim.lsp.config(
+  "lua_ls", {}
+)
+vim.lsp.enable({"lua_ls"})
 
 
 -------------------

@@ -28,13 +28,13 @@ bindsym $mod+Return exec "$TERMINAL"
 bindsym $mod+Shift+q kill
 
 # start program launcher
-bindsym $mod+d exec --no-startup-id  wofi --show drun
-bindsym $mod+x exec --no-startup-id  wofi --show run
+bindsym $mod+d exec --no-startup-id rofi -show
+bindsym $mod+x exec --no-startup-id rofi -show run
 
 # reload/poewer management
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec --no-startup-id powermenu
-bindsym $mod+$alt+l exec --no-startup-id lockscreen
+bindsym $mod+$alt+l  exec --no-startup-id lockscreen
 
 # sound
 bindsym $mod+Ctrl+m exec pavucontrol
@@ -200,6 +200,7 @@ assign [class="jetbrains-*"] $ws3
 for_window [instance="floating-terminal"] floating enable
 for_window [app_id="[pP]avucontrol"] floating enable
 for_window [app_id=".*[cC]alculator"] floating enable
+for_window [app_id="[zZ]oom"] floating enable
 
 ### LAYOUT
 # switch to workspace with urgent window automatically
