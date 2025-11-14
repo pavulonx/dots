@@ -69,16 +69,16 @@ exec /usr/lib/mate-polkit/polkit-mate-authentication-agent-1
 exec wlidle
 
 ### PROGRAM BINDINGS
-bindsym $mod+o --release exec "$TERMINAL -e ranger"
+bindsym $mod+o exec "$TERMINAL -e ranger"
 #bindsym $mod+Shift+F12  --release exec --no-startup-id "autorandr common; exec notify-send 'autorandr common'; true"
 #bindsym $mod+Shift+plus --release exec --no-startup-id "xrandr-menu"
 # screenshots
-bindsym $mod+Print --release exec --no-startup-id sshot -s
+bindsym $mod+Print exec --no-startup-id sshot -s
 # xkill
-bindsym $mod+Shift+Ctrl+x --release exec --no-startup-id wlkill
+bindsym $mod+Shift+Ctrl+x  exec --no-startup-id wlkill
 # passwdmenu
-bindsym $mod+Shift+p --release exec --no-startup-id passwdmenu
-bindsym $mod+Shift+Ctrl+p --release exec --no-startup-id passwdmenu --type
+bindsym $mod+Shift+p exec --no-startup-id passwdmenu
+bindsym $mod+Shift+Ctrl+p exec --no-startup-id passwdmenu --type
 # clipboard
 bindsym $mod+c exec --no-startup-id clipmenu
 
@@ -303,10 +303,10 @@ input "type:keyboard" {
    xkb_options caps:swapescape
 }
 
-output DP-2     pos 0     256  mode 3840x2160@143.963Hz
-output DP-2     adaptive_sync  on
-output HDMI-A-1 pos 3840  0    res  2560x1440
-output HDMI-A-1 transform      90
+output DP-1 pos 1440  256  mode 3840x2160@143.963Hz
+output DP-1 adaptive_sync  on
+output DP-4 pos 0     0    res  2560x1440
+output DP-4 transform      270
 
 output * bg "$XDG_DATA_HOME/current_wallpaper" fill #080808
 
