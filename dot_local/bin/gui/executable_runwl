@@ -1,6 +1,6 @@
 #!/bin/sh
 
-RUNWL_ENABLED_SESSIONS="${RUNWL_ENABLED_SESSIONS:-"Hyprland sway"}"
+RUNWL_ENABLED_SESSIONS="${RUNWL_ENABLED_SESSIONS:-"Hyprland sway plasma"}"
 
 _die() {
   echo "$@" >&2; exit 1

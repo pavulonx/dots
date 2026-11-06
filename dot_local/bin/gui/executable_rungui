@@ -6,6 +6,7 @@ bspwm:x11
 xmonad:x11
 Hyprland:wayland
 sway:wayland
+plasma:wayland
 EOF
 )"
 
