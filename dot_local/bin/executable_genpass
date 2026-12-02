@@ -1,0 +1,71 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+    printf '%s\n' \
+        "Usage: ${0##*/} [LENGTH] [CHARSET]" \
+        "" \
+        "Options:" \
+        "  -h, --help  Show this help message" \
+        "" \
+        "Arguments:" \
+        "  LENGTH      Password length (default: 32)" \
+        "  CHARSET     Character classes (default: aAnc)" \
+        "" \
+        "Character classes:" \
+        "  a           Lowercase letters (a-z)" \
+        "  A           Uppercase letters (A-Z)" \
+        "  n           Numbers (0-9)" \
+        "  c           Special characters (!@#%^&*_+=-)" \
+        "" \
+        "Examples:" \
+        "  ${0##*/}        Generate a 32-character password" \
+        "  ${0##*/} 51 ac  Use lowercase and special characters" \
+        "  ${0##*/} 31     Use all character classes" \
+        "  ${0##*/} 16 n   Use numbers only"
+}
+
+die() {
+    printf 'Error: %s\n' "$1" >&2
+    exit 1
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+esac
+
+[ "$#" -le 2 ] || die "Too many arguments."
+
+length="${1:-32}"
+charset="${2-aAnc}"
+
+case "$length" in
+    *[!0-9]*)
+        die "Password length must be an integer."
+        ;;
+esac
+
+[ "$length" -gt 0 ] 2>/dev/null ||
+    die "Password length must be a positive integer."
+
+case "$charset" in
+    ''|*[!aAnc]*)
+        die "Character set must contain only a, A, n or c."
+        ;;
+esac
+
+chars=""
+
+case "$charset" in *a*) chars="${chars}a-z" ;; esac
+case "$charset" in *A*) chars="${chars}A-Z" ;; esac
+case "$charset" in *n*) chars="${chars}0-9" ;; esac
+case "$charset" in *c*) chars="${chars}!@#%^&*_+=-" ;; esac
+
+export LC_ALL=C
+
+tr -dc "$chars" </dev/urandom | head -c "$length"
+printf '\n'
