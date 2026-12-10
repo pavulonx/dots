@@ -2,7 +2,19 @@
 
 For a fresh Arch Linux machine, see [Install Arch Linux and apply the dotfiles](docs/arch-install.md).
 
-Set your Git name and email in `~/.config/git/config.local` under `[user]`.
+## Git identity
+
+After applying the dotfiles, create `~/.config/git/config.local` with your own
+name and email:
+
+```gitconfig
+[user]
+    name = Your Name
+    email = you@example.com
+```
+
+The managed `~/.config/git/config` includes this file, so your identity stays
+local to the machine.
 
 ## Screenshot
 
