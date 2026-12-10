@@ -2,6 +2,8 @@
 
 For a fresh Arch Linux machine, see [Install Arch Linux and apply the dotfiles](docs/arch-install.md).
 
+Set your Git name and email in `~/.config/git/config.local` under `[user]`.
+
 ## Screenshot
 
 ![Current setup](docs/scrot.png)
