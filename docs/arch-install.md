@@ -46,6 +46,28 @@ cd "$(chezmoi source-path)"
 AUR_HELPER=paru bash extras/bootstrap/scripts/install-dependencies.sh
 ```
 
-The [optional system files](../extras/bootstrap/rcs/root) contain
-machine-specific keyboard and touchpad settings. Review and install only the
-files you need at the corresponding paths under `/`.
+## System-wide settings
+
+The [system files](../extras/bootstrap/rcs/root) contain machine-specific
+keyboard and touchpad settings. On machines that should use these settings,
+run this from any directory with `rsync` installed to check for drift:
+
+```sh
+system_sync="$(chezmoi source-path)/extras/bootstrap/rcs/install.sh"
+"$system_sync" check
+```
+
+The preview lists missing or changed files. `check` is the default and runs
+without `sudo`. To see what would change in the console settings, compare
+`/etc/vconsole.conf` with `etc/vconsole.conf` in the system tree.
+
+When the changes look right, sync the files with `apply`, which uses `sudo`,
+and rerun the preview to verify:
+
+```sh
+"$system_sync" apply
+```
+
+This copies only the files in the system tree. Files removed from the repo
+are left in place for manual review. Repeat the check after updating the
+dotfiles; `chezmoi apply` handles the home directory separately.
