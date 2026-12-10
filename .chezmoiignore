@@ -9,6 +9,7 @@ chezmoi-cfg-tmpl
 
 {{- if eq .conf.profile "phone" }}
 !.termux
+!90_android_postinstall
 {{- else }}
 90_android_postinstall
 .termux
