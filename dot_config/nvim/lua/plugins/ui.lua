@@ -7,8 +7,7 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {
 			color_overrides = {
 				mocha = {
@@ -27,13 +26,11 @@ return {
   },
   {
     'rebelot/kanagawa.nvim',
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     'maxmx03/solarized.nvim',
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = { theme = 'neo' }
   },
   {
